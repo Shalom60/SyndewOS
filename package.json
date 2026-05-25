@@ -1,0 +1,29 @@
+{
+  "name": "syndew-os",
+  "version": "1.0.0",
+  "description": "SyndewOS - Playwright test automation suite",
+  "scripts": {
+    "test": "playwright test",
+    "test:admin": "playwright test --project=admin",
+    "test:account": "playwright test --project=account",
+    "test:workspace": "playwright test --project=workspace",
+    "test:admin:functional": "playwright test --project=admin Admin_tests/functional",
+    "test:admin:regression": "playwright test --project=admin Admin_tests/regression",
+    "test:account:functional": "playwright test --project=account Account_tests/functional",
+    "test:account:regression": "playwright test --project=account Account_tests/regression",
+    "test:workspace:functional": "playwright test --project=workspace Workspace_tests/functional",
+    "test:workspace:regression": "playwright test --project=workspace Workspace_tests/regression",
+    "test:debug": "playwright test --debug",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "keywords": ["playwright", "e2e", "testing"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

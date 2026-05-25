@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "node",
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "types": ["node", "@playwright/test"],
+    "paths": {
+      "@/*": ["src/*"],
+      "@admin/*": ["Admin_tests/*"],
+      "@account/*": ["Account_tests/*"],
+      "@workspace/*": ["Workspace_tests/*"],
+      "@fixtures/*": ["Admin_tests/fixtures/*", "Account_tests/fixtures/*", "Workspace_tests/fixtures/*"],
+      "@helpers/*": ["Admin_tests/helpers/*", "Account_tests/helpers/*", "Workspace_tests/helpers/*"]
+    }
+  },
+  "include": ["Admin_tests", "Account_tests", "Workspace_tests", "playwright.config.ts"]
+}

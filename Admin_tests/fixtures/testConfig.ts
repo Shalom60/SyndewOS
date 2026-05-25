@@ -1,0 +1,14 @@
+const baseURL = typeof globalThis !== 'undefined' && 'process' in globalThis
+  ? (globalThis as any).process.env.BASE_URL || 'https://admin-dev.syndewos.com'
+  : 'https://admin-dev.syndewos.com';
+
+export const testConfig = {
+  baseURL,
+  timeout: 30000,
+  navigationTimeout: 30000,
+};
+
+export const testUsers = {
+  email: 'j.shalom@apatatech.com',
+  password: 'D38iS334ZDRX^xmA',
+};
