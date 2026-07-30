@@ -1,6 +1,4 @@
-# SyndewOS - Playwright Test Automation
 
-Automated testing framework for SyndewOS using Playwright, organized into functional and regression test suites.
 
 ## Project Structure
 

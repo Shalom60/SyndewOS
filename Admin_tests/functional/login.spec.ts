@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
-import { testConfig, testUsers } from '../fixtures/testConfig';
+import { testUsers } from '../fixtures/testConfig';
 
 test.describe('Admin Login Tests', () => {
   let loginPage: LoginPage;
@@ -11,26 +11,19 @@ test.describe('Admin Login Tests', () => {
   });
 
   test.describe('Positive Tests - Successful Login', () => {
-    test('should successfully login with valid credentials and display dashboard', async ({ page }) => {
-      // SYSTEM KEY: page parameter from Playwright test fixture
-      // Arrange
-      const email = testUsers.email; // CONFIG FILE: testUsers from fixtures
-      const password = testUsers.password; // CONFIG FILE: testUsers from fixtures
+    test('should successfully login with valid credentials and display dashboard', async () => {
+      const email = testUsers.email;
+      const password = testUsers.password;
 
-      // Act
-      await loginPage.login(email, password); 
-      // await page.pause(); // SYSTEM KEY: Playwright debugging function 
+      await loginPage.login(email, password);
 
-      // Assert - Check if dashboard is visible
       const isDashboardVisible = await loginPage.isDashboardVisible();
       expect(isDashboardVisible).toBe(true);
 
-      // Additional assertions
       const dashboardText = await loginPage.getDashboardText();
       expect(dashboardText).toBeTruthy();
       expect(dashboardText?.toLowerCase()).toContain('dashboard');
 
-      // Verify URL changed (not on login page anymore)
       const currentUrl = await loginPage.getCurrentUrl();
       expect(currentUrl).not.toContain('login');
     });
@@ -83,9 +76,8 @@ test.describe('Admin Login Tests', () => {
     });
 
     test('should show error when email field is empty', async () => {
-      // Arrange
       const emptyEmail = '';
-      const validPassword = testUsers.password; // CONFIG FILE: from fixtures
+      const validPassword = testUsers.password;
 
       // Act
       await loginPage.fillUsernameOrEmail(emptyEmail);
@@ -99,8 +91,7 @@ test.describe('Admin Login Tests', () => {
     });
 
     test('should show error when password field is empty', async () => {
-      // Arrange
-      const validEmail = testUsers.email; // CONFIG FILE: from fixtures
+      const validEmail = testUsers.email;
       const emptyPassword = '';
 
       // Act
@@ -114,86 +105,18 @@ test.describe('Admin Login Tests', () => {
     });
 
     test('should show error when both email and password are empty', async () => {
-      // Arrange - leave both fields empty
-
-      // Act
-      await loginPage.fillUsernameOrEmail('');  // Focus on field with empty value
+      await loginPage.fillUsernameOrEmail('');
       await loginPage.fillPassword('');
       await loginPage.clickSignInButton();
 
-      // Assert
-      // Check for field-level validation errors (text underneath fields, NOT alert)
       const hasUsernameError = await loginPage.isUsernameOrEmailValidationErrorVisible();
       const hasPasswordError = await loginPage.isPasswordValidationErrorVisible();
-      
-      // Both fields should show validation errors
+
       expect(hasUsernameError).toBe(true);
       expect(hasPasswordError).toBe(true);
-      
-      // Alternative: use generic check for any validation errors
-      // const hasAnyErrors = await loginPage.hasAnyFieldValidationErrors();
-      // expect(hasAnyErrors).toBe(true);
     });
 
-    // test('should show error for email with special characters', async () => {
-    //   // Arrange
-    //   const invalidEmail = 'user@@@example.com';
-    //   const validPassword = testUsers.password;
-
-    //   // Act
-    //   await loginPage.fillUsernameOrEmail(invalidEmail);
-    //   await loginPage.fillPassword(validPassword);
-    //   await loginPage.clickSignInButton();
-
-    //   // Assert
-    //   const isErrorVisible = await loginPage.isErrorMessageVisible();
-    //   expect(isErrorVisible).toBe(true);
-    // });
-
-    // test('should show error for email without domain', async () => {
-    //   // Arrange
-    //   const invalidEmail = 'userexample@';
-    //   const validPassword = testUsers.password;
-
-    //   // Act
-    //   await loginPage.fillUsernameOrEmail(invalidEmail);
-    //   await loginPage.fillPassword(validPassword);
-    //   await loginPage.clickSignInButton();
-
-    //   // Assert
-    //   const isErrorVisible = await loginPage.isErrorMessageVisible();
-    //   expect(isErrorVisible).toBe(true);
-    // });
-
-    // test('should show error for password with less than minimum required characters', async () => {
-    //   // Arrange
-    //   const validEmail = testUsers.email;
-    //   const shortPassword = '123';
-
-    //   // Act
-    //   await loginPage.fillUsernameOrEmail(validEmail);
-    //   await loginPage.fillPassword(shortPassword);
-    //   await loginPage.clickSignInButton();
-
-    //   // Assert
-    //   const isErrorVisible = await loginPage.isErrorMessageVisible();
-    //   expect(isErrorVisible).toBe(true);
-    // });
-
-    // test('should show error when email has leading/trailing spaces', async () => {
-    //   // Arrange
-    //   const emailWithSpaces = '  ' + testUsers.email + '  ';
-    //   const validPassword = testUsers.password;
-
-    //   // Act
-    //   await loginPage.fillUsernameOrEmail(emailWithSpaces);
-    //   await loginPage.fillPassword(validPassword);
-    //   await loginPage.clickSignInButton();
-
-    //   // Assert
-    //   const isErrorVisible = await loginPage.isErrorMessageVisible();
-    //   expect(isErrorVisible).toBe(true);
-    // });
+    
   });
 
   test.describe('Security Tests - XSS Prevention', () => {
@@ -207,17 +130,13 @@ test.describe('Admin Login Tests', () => {
       await loginPage.fillPassword(validPassword);
       await loginPage.clickSignInButton();
 
-      // Assert - Ensure no alert is triggered
       let alertTriggered = false;
       loginPage.page.once('dialog', async (dialog) => {
         alertTriggered = true;
         await dialog.dismiss();
       });
 
-      await loginPage.waitForTimeout(2000);
       expect(alertTriggered).toBe(false);
-
-      // Should show validation error instead
       const isErrorVisible = await loginPage.isErrorMessageVisible();
       expect(isErrorVisible).toBe(true);
     });
@@ -356,7 +275,6 @@ test.describe('Admin Login Tests', () => {
 
       await loginPage.waitForTimeout(2000);
 
-      // Assert - verify console.log was not executed
       expect(consoleMessageCaptured).toBe(false);
     });
 
@@ -370,10 +288,8 @@ test.describe('Admin Login Tests', () => {
       await loginPage.fillPassword(validPassword);
       await loginPage.clickSignInButton();
 
-      // Assert - Get the error message and verify it doesn't contain unescaped script tags
       const errorMessage = await loginPage.getErrorMessage();
       expect(errorMessage).toBeTruthy();
-      // Should not contain raw script tags
       expect(errorMessage).not.toContain('<script>');
     });
 
@@ -387,10 +303,8 @@ test.describe('Admin Login Tests', () => {
       await loginPage.fillPassword(validPassword);
       await loginPage.clickSignInButton();
 
-      // Assert
       const isErrorVisible = await loginPage.isErrorMessageVisible();
       expect(isErrorVisible).toBe(true);
-      // Should not be logged in
       const isDashboardVisible = await loginPage.isDashboardVisible();
       expect(isDashboardVisible).toBe(false);
     });
@@ -459,8 +373,6 @@ test.describe('Admin Login Tests', () => {
       await loginPage.clearUsernameOrEmail();
       await loginPage.clearPassword();
 
-      // Assert - fields should be empty
-      
       const emailValue = await loginPage.getUsernameOrEmailValue();
       const passwordValue = await loginPage.getPasswordValue();
 
@@ -469,8 +381,4 @@ test.describe('Admin Login Tests', () => {
     });
   });
 });
-
-// function pagepause() {
-//     throw new Error('Function not implemented.');
-// }
 

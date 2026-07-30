@@ -10,5 +10,5 @@ export const testConfig = {
 
 export const testUsers = {
     email: 'j.shalom@apatatech.com',
-    password: 'AD38iS334ZDRX^xmA',
+    password: 'D38iS334ZDRX^xmA',
 };

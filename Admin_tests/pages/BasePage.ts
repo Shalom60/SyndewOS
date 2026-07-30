@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+﻿import { Page } from '@playwright/test';
 
 export class BasePage {
   constructor(readonly page: Page) {}
@@ -10,6 +10,10 @@ export class BasePage {
 
   async waitForLoadState() {
     await this.page.waitForLoadState('networkidle');
+  }
+
+  async waitForTimeout(ms: number) {
+    await this.page.waitForTimeout(ms);
   }
 
   async takeScreenshot(name: string) {
